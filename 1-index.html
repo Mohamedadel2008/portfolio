@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Adel - Portfolio</title>
+<meta name="description" content="Mohamed Adel - Flutter developer and designer. Mobile apps with Flutter and Dart, Python, Generative AI, graphic design and brand identity.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Mohamed Adel - Portfolio">
+<meta property="og:description" content="Flutter developer and designer. Mobile apps with Flutter and Dart, Python, Generative AI, graphic design and brand identity.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/portrait.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='24' font-weight='700' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000000;
+  --white:#ffffff;
+  --muted:rgba(255,255,255,.66);
+  --line:rgba(255,255,255,.18);
+  --blue:#4a90e2;
+  --blue-deep:#1d4f8f;
+  --glow:#8a90c8;
+  --display:'Michroma','Arial Black',system-ui,sans-serif;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --arabic:'Cairo','Segoe UI',Tahoma,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--white);
+  font-family:var(--sans);font-size:17px;line-height:1.7;font-weight:300;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--blue);color:#fff}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.mark{font-family:var(--display);font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.5)}
+.mark-ar{font-family:var(--arabic);font-size:15px;color:rgba(255,255,255,.62);direction:rtl}
+.section-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  margin-top:clamp(48px,7vw,90px);padding-top:22px;border-top:1px solid var(--line)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  overflow:hidden;isolation:isolate;padding:clamp(20px,4vw,44px) 0 clamp(16px,3vw,34px)}
+.hero-glow{position:absolute;left:50%;top:46%;width:min(120vw,900px);aspect-ratio:1;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,255,255,.42) 0%,rgba(255,255,255,.18) 32%,rgba(255,255,255,0) 66%);
+  filter:blur(6px);z-index:0;pointer-events:none}
+.hero-stage{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;min-height:0;z-index:1}
+.hero-word{position:absolute;left:1.6%;right:1.6%;top:50%;transform:translateY(-50%);margin:0;pointer-events:none;user-select:none}
+.hero-word svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-word text{font-family:var(--display);font-size:120px;letter-spacing:0}
+.hero-word.back{z-index:1}
+.hero-word.back text{fill:#fff}
+.hero-word.front{z-index:3}
+.hero-word.front text{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hero-photo{position:relative;z-index:2;width:min(74vw,540px);height:auto;
+  filter:drop-shadow(0 30px 60px rgba(0,0,0,.85));animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero-meta{position:relative;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;
+  padding:clamp(14px,2.4vw,26px) var(--pad) 0;font-size:clamp(12px,1.1vw,15px);font-weight:500;letter-spacing:.01em}
+.hero-meta span:nth-child(even){text-align:right}
+.hero-meta a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px;transition:border-color .3s}
+.hero-meta a:hover{border-color:#fff}
+.hero .topline{position:absolute;z-index:4;inset:0 0 auto 0;display:grid;grid-template-columns:1fr 1fr;
+  padding:clamp(20px,3vw,36px) var(--pad);font-size:clamp(12px,1.1vw,15px);font-weight:500}
+.hero .topline span:nth-child(2){text-align:right}
+@keyframes rise{from{opacity:0;transform:translateY(38px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ---------- ABOUT ---------- */
+.about{position:relative;padding:clamp(64px,10vw,140px) 0 clamp(64px,9vw,120px);overflow:hidden}
+.about-ring{position:absolute;right:-12vw;top:2%;width:min(78vw,760px);aspect-ratio:1;border-radius:50%;
+  border:2px solid rgba(255,255,255,.45);box-shadow:0 0 60px rgba(255,255,255,.18),inset 0 0 60px rgba(255,255,255,.1);
+  opacity:.34;pointer-events:none;z-index:0}
+.about-grid{position:relative;display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.9fr);
+  gap:clamp(28px,5vw,80px);align-items:start}
+.about-title{font-family:var(--serif);font-weight:800;font-size:clamp(2.6rem,6.4vw,5.2rem);line-height:.95;margin:0;
+  text-shadow:0 0 26px rgba(120,150,255,.55),0 0 4px rgba(255,255,255,.5)}
+.about-title em{display:block;font-style:normal}
+.about-copy p{font-size:clamp(16px,1.15vw,18px);line-height:1.78;margin:0 0 26px;max-width:64ch}
+.about-copy .en{color:rgba(255,255,255,.9)}
+.about-copy .ar{font-family:var(--arabic);direction:rtl;text-align:right;font-weight:300;line-height:2;
+  color:rgba(255,255,255,.78);border-top:1px solid var(--line);padding-top:26px;margin-bottom:0}
+
+/* ---------- EXPERIENCE + SKILLS ---------- */
+.craft{position:relative;padding:clamp(64px,9vw,130px) 0 clamp(70px,9vw,130px);
+  background:linear-gradient(180deg,#000 0%,#05060c 38%,#141a2c 78%,#2b3350 100%)}
+.craft-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(34px,5vw,74px);align-items:start}
+.col-title{font-family:var(--serif);font-weight:800;font-size:clamp(1.9rem,3.4vw,2.9rem);letter-spacing:.01em;
+  margin:0 0 clamp(20px,3vw,34px);line-height:1}
+.xp{border-top:1px solid rgba(255,255,255,.35);padding:20px 0 22px}
+.xp h3{font-size:clamp(17px,1.5vw,21px);font-weight:600;margin:0 0 6px;letter-spacing:.01em}
+.xp .org{font-size:15px;color:var(--muted);margin:0}
+.xp .when{font-size:13.5px;letter-spacing:.06em;color:rgba(255,255,255,.72);margin:0;white-space:nowrap}
+.xp-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.edu{margin-top:clamp(40px,5vw,64px)}
+.edu .xp{border-top-color:rgba(255,255,255,.35)}
+.edu .school{font-size:14.5px;color:var(--muted);line-height:1.6;margin:6px 0 0;max-width:46ch}
+.skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,44px)}
+.skill-group h3{font-family:var(--serif);font-weight:700;font-size:clamp(1.25rem,2vw,1.6rem);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;list-style:none;padding:0;margin:0}
+.chips li{font-size:clamp(13.5px,1.05vw,14.5px);line-height:1.25;font-weight:400;color:#fff;
+  padding:9px 15px;border:1.4px solid rgba(120,175,240,.85);border-radius:999px;
+  background:linear-gradient(180deg,rgba(43,86,148,.42),rgba(20,44,84,.5));
+  box-shadow:0 0 0 1px rgba(0,0,0,.4) inset;transition:transform .25s,border-color .25s,background .25s}
+.chips li:hover{transform:translateY(-2px);border-color:#fff;background:linear-gradient(180deg,rgba(74,144,226,.55),rgba(29,79,143,.6))}
+
+/* ---------- CONTACT ---------- */
+.contact{position:relative;padding:clamp(64px,9vw,120px) 0 clamp(30px,4vw,50px);overflow:hidden;
+  background:linear-gradient(180deg,#2b3350 0%,#3c4267 26%,#5b6088 100%)}
+.contact-glow{position:absolute;inset:auto -10% -30% -10%;height:70%;
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.28),rgba(255,255,255,0) 62%);pointer-events:none}
+.contact-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.8fr);
+  gap:clamp(30px,4.5vw,64px);align-items:start}
+.contact h2{font-family:var(--serif);font-weight:800;font-size:clamp(2.1rem,4.4vw,3.5rem);line-height:1.02;margin:0 0 22px}
+.contact-lead{font-size:clamp(16px,1.15vw,17.5px);line-height:1.75;color:rgba(255,255,255,.9);margin:0 0 22px;max-width:38ch}
+.badge{display:inline-block;font-weight:700;letter-spacing:.08em;font-size:clamp(14px,1.2vw,16px);
+  padding:8px 18px;border:2px solid #fff;border-radius:999px;box-shadow:0 0 18px rgba(0,0,0,.35)}
+.contact h3{font-family:var(--serif);font-weight:800;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.1;margin:0 0 22px}
+.rows{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:18px}
+.rows li{display:flex;align-items:center;gap:14px;font-size:clamp(15px,1.15vw,16.5px)}
+.rows a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);overflow-wrap:anywhere;min-width:0}
+.rows li>.long{font-size:clamp(13.5px,.95vw,14.5px)}
+.rows a:hover{border-color:#fff}
+.ico{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(74,144,226,.5);border:1px solid rgba(255,255,255,.35)}
+.ico svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mam{display:flex;flex-direction:column;gap:clamp(18px,3vw,34px)}
+.mam .big{font-family:var(--serif);font-weight:800;font-size:clamp(1.5rem,2.2vw,2rem);letter-spacing:.04em;margin:0}
+.mam dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:baseline}
+.mam dt{font-family:var(--serif);font-weight:800;font-size:clamp(1.4rem,2.2vw,1.9rem);color:var(--blue);line-height:1}
+.mam dd{margin:0;font-family:var(--arabic);font-size:15px;color:rgba(255,255,255,.85);text-align:right;direction:rtl}
+.foot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-top:clamp(44px,6vw,80px);padding-top:20px;border-top:1px solid rgba(255,255,255,.3)}
+.heart{width:22px;height:22px;fill:rgba(120,190,200,.85);animation:beat 3.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}24%{transform:scale(1)}36%{transform:scale(1.1)}48%{transform:scale(1)}}
+
+/* ---------- MOTION ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero-photo,.heart{animation:none}
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:960px){
+  .about-grid{grid-template-columns:1fr}
+  .about-ring{right:-30vw;top:-4%;width:90vw;opacity:.32}
+  .craft-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .contact-grid .mam{grid-column:1 / -1}
+}
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .hero{min-height:100svh;justify-content:space-between;padding-top:0}
+  .hero .topline{padding-top:22px}
+  .hero-stage{flex:1;min-height:0;align-items:flex-end}
+  .hero-photo{width:min(122vw,560px)}
+  .hero-word{top:46%;left:2.4%;right:2.4%}
+  .rows li>.long{font-size:12.4px;letter-spacing:-.005em}
+  .hero-meta{padding-top:10px;font-size:13px;gap:8px 12px}
+  .about-title{font-size:clamp(2.3rem,11vw,3.4rem)}
+  .about-copy .ar{text-align:right}
+  .skill-groups{grid-template-columns:1fr;gap:30px}
+  .contact-grid{grid-template-columns:1fr}
+  .chips li{font-size:13.5px;padding:8px 13px}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="topline">
+    <span>Flutter developer</span>
+    <span><a href="#about" style="text-decoration:none">Home Page</a></span>
+  </div>
+  <div class="hero-stage">
+    <h1 class="sr-only">Mohamed Adel - Portfolio</h1>
+    <div class="hero-word back" aria-hidden="true"><svg viewBox="0 0 1000 140" role="presentation"><text x="500" y="112" text-anchor="middle" textLength="1000" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text></svg></div>
+    <img class="hero-photo" src="portrait.webp" width="735" height="711" alt="Portrait of Mohamed Adel">
+    <div class="hero-word front" aria-hidden="true"><svg viewBox="0 0 1000 140" role="presentation"><text x="500" y="112" text-anchor="middle" textLength="1000" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text></svg></div>
+  </div>
+  <div class="hero-meta">
+    <span>Eng.Mohamed Adel</span>
+    <span>Designer</span>
+  </div>
+</header>
+
+<main>
+
+<section class="about" id="about">
+  <div class="about-ring" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="about-grid">
+      <h2 class="about-title reveal">About<em>Me</em></h2>
+      <div class="about-copy reveal">
+        <p class="en">Versatile Software Developer and Programmer with practical experience in building mobile applications using Flutter and Dart, backed by a strong foundation in Python and IT operations. Proficient in integrating Generative AI tools and advanced prompt engineering into workflows, alongside graphic design, brand identity creation, and social media management. Combines technical problem-solving with proven retail sales, effective communication, and customer relations to deliver complete, high impact digital solutions.</p>
+        <p class="ar" lang="ar" dir="rtl">مطور ومبرمج برمجيات متعدد المهارات، يمتلك خبرة عملية في تطوير تطبيقات الهاتف باستخدام Flutter وDart، إلى جانب أساس قوي في Python وعمليات تقنية المعلومات. يجيد دمج أدوات الذكاء الاصطناعي التوليدي وهندسة الأوامر المتقدمة في سير العمل، فضلًا عن التصميم الجرافيكي وبناء الهوية التجارية وإدارة وسائل التواصل الاجتماعي. يجمع بين مهارات حل المشكلات التقنية والخبرة في مبيعات التجزئة والتواصل الفعّال وخدمة العملاء، لتقديم حلول رقمية متكاملة وعالية التأثير.</p>
+      </div>
+    </div>
+    <div class="section-foot">
+      <span class="mark">M.A.M</span>
+      <span class="mark-ar">إنما الإنسان أثر</span>
+    </div>
+  </div>
+</section>
+
+<section class="craft" id="experience">
+  <div class="wrap">
+    <div class="craft-grid">
+
+      <div class="reveal">
+        <h2 class="col-title">EXPERIENCE</h2>
+        <article class="xp">
+          <div class="xp-head"><h3>Flutter Developer</h3><p class="when">08/2025 - 06/2026</p></div>
+          <p class="org">Desert Code</p>
+        </article>
+        <article class="xp">
+          <div class="xp-head"><h3>Sales Representative</h3><p class="when">01/2020 - 08/2025</p></div>
+          <p class="org">Matar Center</p>
+        </article>
+        <article class="xp">
+          <div class="xp-head"><h3>Sales Representative</h3><p class="when">01/2019 - 06/2019</p></div>
+          <p class="org">MK Store</p>
+        </article>
+
+        <div class="edu">
+          <h2 class="col-title">EDUCATION</h2>
+          <article class="xp">
+            <div class="xp-head"><h3>Secondary Education</h3><p class="when">09/2023 - 08/2026</p></div>
+            <p class="school">Al-Madinah Al-Munawwarah Secondary School for Boys - High School Certificate</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h2 class="col-title">SKILLS</h2>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Soft &amp; Sales Skills</h3>
+            <ul class="chips">
+              <li>Content Creation &amp; Storytelling</li>
+              <li>Leadership &amp; Team Motivation</li>
+              <li>Time &amp; Stress Management</li>
+              <li>Customer Relationship Management</li>
+              <li>Teamwork &amp; Collaboration</li>
+              <li>Communication Skills</li>
+              <li>Direct Sales &amp; Negotiation</li>
+              <li>Public Speaking &amp; Presentation</li>
+              <li>Inventory Tracking</li>
+              <li>Emotional Intelligence (EQ)</li>
+              <li>Strategic Planning</li>
+              <li>Content &amp; Script Writing</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Technical Skills</h3>
+            <ul class="chips">
+              <li>Computer Literacy &amp; Troubleshooting</li>
+              <li>Generative AI &amp; Prompt Engineering</li>
+              <li>Graphic Design &amp; Visual Branding</li>
+              <li>Social Media Management</li>
+              <li>Python Programming</li>
+              <li>Debugging &amp; Problem Solving</li>
+              <li>UI / UX Implementation</li>
+              <li>OOP (Object-Oriented Programming)</li>
+              <li>Git &amp; GitHub</li>
+              <li>State Management (Bloc / Provider)</li>
+              <li>Flutter</li>
+              <li>Dart</li>
+              <li>RESTful APIs Integration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="section-foot">
+      <span class="mark">M.A.M</span>
+      <span class="mark-ar">إنما الإنسان أثر</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="contact-grid">
+
+      <div class="reveal">
+        <h2>LET'S BUILD SOMETHING GREAT</h2>
+        <p class="contact-lead">I'm actively looking for new career opportunities and open to full-time roles. Ready to bring dedication, fresh perspectives, and value to an ambitious team.</p>
+        <span class="badge">[ OPEN TO WORK ]</span>
+      </div>
+
+      <div class="reveal">
+        <h3>CONTACT INFO</h3>
+        <ul class="rows">
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <a href="tel:+201229581939">+201229581939</a>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <a class="long" href="mailto:mohamedadel200884@gmail.com">mohamedadel200884@gmail.com</a>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span>EGYPT , ALEX</span>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.7 3.8 6 3.8 9.5S14.5 18.8 12 21.5c-2.5-2.7-3.8-6-3.8-9.5S9.5 5.2 12 2.5z"/></svg></span>
+            <a class="long" href="https://mohamedadel2008.github.io/portfolio/">mohamedadel2008.github.io/portfolio</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mam reveal">
+        <p class="big">M.A.M</p>
+        <dl>
+          <dt>M</dt><dd lang="ar" dir="rtl">إنما</dd>
+          <dt>A</dt><dd lang="ar" dir="rtl">الإنسان</dd>
+          <dt>M</dt><dd lang="ar" dir="rtl">أثر</dd>
+        </dl>
+      </div>
+
+    </div>
+
+    <div class="foot">
+      <span class="mark">M.A.M</span>
+      <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.1-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.9-8 11-8 11z"/></svg>
+      <span class="mark-ar">إنما الإنسان أثر</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);} });
+  },{rootMargin:'0px 0px -12% 0px',threshold:0.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
